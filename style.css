@@ -1,0 +1,104 @@
+/* ==========================================
+   1. 桌機版預設樣式 (大螢幕看的效果)
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "微軟正黑體", sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 85%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* 導覽列：左右各據一方 */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a252f;
+    padding: 15px 5%;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* 自我介紹：照片在左，文字在右 (桌機版) */
+.profile-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover; /* 確保照片不變形 */
+}
+
+/* 網格排版：設定為兩欄 (左右並排) */
+.grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+
+/* ==========================================
+   2. 手工 RWD 核心指令 (@media)
+   當螢幕寬度 <= 768px (手機版) 時，自動執行以下覆蓋
+   ========================================== */
+@media screen and (max-width: 768px) {
+    
+    /* 導覽列改成上下置中排列，方便手指點選 */
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* 自我介紹：從「左右並排」改成「上下垂直排列」，照片居中 */
+    .profile-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* 核心精髓：把原本雙欄的網格，強行降為「單欄 (1欄)」 */
+    .grid-2col {
+        grid-template-columns: 1fr;
+    }
+}
